@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>購物車 - 隨手暫存與精挑細選</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandOrange: '#FF472E',
+                        brandRed: '#E53935',
+                        bgGray: '#F4F4F5'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ================================================================= -->
+    <!-- [CSS Section: style.css]                                          -->
+    <!-- Custom styling for checkboxes, tabs, transitions & layout         -->
+    <!-- ================================================================= -->
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #F4F4F5;
+            -webkit-tap-highlight-color: transparent;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Custom scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Radio/Checkbox styling matching mobile screenshot */
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #D1D5DB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s ease-in-out;
+            background-color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .custom-checkbox.checked {
+            background-color: #111111;
+            border-color: #111111;
+        }
+
+        .custom-checkbox.checked::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #FFFFFF;
+            font-size: 11px;
+        }
+
+        /* Dual tab active indicator */
+        .tab-btn {
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background-color: #FFFFFF;
+            color: #111111;
+            font-weight: 700;
+        }
+        .tab-btn.inactive {
+            background-color: transparent;
+            color: #666666;
+            font-weight: 500;
+        }
+
+        /* Smooth popup toast animation */
+        #toast {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        /* Quantity select dropdown popup backdrop */
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(2px);
+        }
+    </style>
+</head>
+<body class="bg-[#F4F4F5] min-h-screen">
+
+    <!-- ================================================================= -->
+    <!-- [HTML Section: index.html]                                        -->
+    <!-- Mobile App Container (Centered max-w-md, responsive full size)   -->
+    <!-- ================================================================= -->
+    <div class="w-full max-w-md mx-auto bg-[#F4F4F5] min-h-screen relative shadow-2xl flex flex-col pb-32">
+
+        <!-- 1. Top Bar Navigation -->
+        <header class="bg-white sticky top-0 z-40 px-3 py-3 border-b border-gray-100 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <!-- Select All Checkbox -->
+                <div id="select-all-header" onclick="toggleSelectAll()" class="custom-checkbox"></div>
+                <span class="text-sm text-gray-700 font-normal">全部</span>
+                <span class="text-gray-300 font-light">|</span>
+                <h1 class="text-base font-bold text-black flex items-center space-x-1">
+                    <span>購物車</span>
+                    <span id="header-total-count" class="text-xs text-gray-500 font-normal"></span>
+                </h1>
+            </div>
+            
+            <div class="flex items-center space-x-3 text-xs text-gray-700">
+                <div class="flex items-center space-x-1 cursor-pointer hover:text-black">
+                    <span class="truncate max-w-[170px] text-[11px] text-gray-600">配送到 和平東路二段 XXX-X號XX樓</span>
+                    
+                </div>
+                <!-- 右上角關閉「×」按鈕 -->
+                <button type="button" onclick="closeCartPage()" class="text-gray-800 hover:text-black p-1 -mr-1 flex items-center justify-center" aria-label="關閉購物車">
+                    <i class="fa-solid fa-xmark text-lg leading-none"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. Dual Tab Header ("隨手暫存" vs "精挑細選") -->
+        <div class="bg-[#EAEAEA] px-3 pt-2 flex items-center justify-between border-b border-gray-200">
+            <div class="flex items-end space-x-1 w-full">
+                <!-- Tab 1: 隨手暫存 -->
+                <button id="tab-saved" onclick="switchTab('saved')" class="tab-btn active px-4 py-2.5 text-sm rounded-t-lg flex items-center space-x-1 flex-1 justify-center">
+                    <span>隨手暫存</span>
+                    <span id="tab-saved-count" class="text-xs opacity-75 font-normal"></span>
+                </button>
+                <span class="text-gray-400 pb-2">&gt;</span>
+                <button id="tab-handpicked" onclick="switchTab('handpicked')" class="tab-btn inactive px-4 py-2.5 text-sm rounded-t-lg flex items-center space-x-1 flex-1 justify-center">
+                    <span>精挑細選</span>
+                    <span id="tab-handpicked-count" class="text-xs opacity-75 font-normal"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. Filter & Sort Control Bar -->
+        <div class="bg-white px-4 py-2.5 flex items-center justify-between text-xs text-gray-700 border-b border-gray-100">
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-500">分類</span>
+                <button class="flex items-center space-x-1 bg-gray-50 border border-gray-200 px-2 py-1 rounded">
+                    <span>店鋪</span>
+                    <i class="fa-solid fa-caret-down text-[9px] text-gray-400"></i>
+                </button>
+                <button class="flex items-center space-x-1 bg-gray-50 border border-gray-200 px-2 py-1 rounded">
+                    <span class="text-gray-500">排序</span>
+                    <span class="font-medium">由舊至新</span>
+                    <i class="fa-solid fa-caret-down text-[9px] text-gray-400"></i>
+                </button>
+            </div>
+            <button class="text-gray-700 hover:text-black p-1" aria-label="搜尋">
+                <i class="fa-solid fa-magnifying-glass text-sm"></i>
+            </button>
+        </div>
+
+        <!-- 4. Store Grouped Product List -->
+        <main id="cart-list-container" class="flex-1 p-3 space-y-3">
+            <!-- Dynamic Store Items will be rendered here by JavaScript -->
+        </main>
+
+        <!-- 5. Bottom Action Bar (Fixed above Navigation) -->
+        <div class="fixed bottom-12 left-1/2 transform -translate-x-1/2 w-full max-w-md bg-white border-t border-gray-200 px-3 py-2 z-40 flex items-center justify-between shadow-lg">
+            <div class="flex items-baseline space-x-1">
+                <span class="text-xs font-bold text-black">NT $</span>
+                <span id="bottom-total-price" class="text-xl font-extrabold text-black">0</span>
+            </div>
+
+            <div class="flex items-center space-x-2">
+                <!-- Direct Checkout Button -->
+                <button id="btn-checkout" onclick="checkout()" class="px-4 py-2 rounded border border-black text-black font-bold text-xs bg-white hover:bg-gray-50 active:scale-95 transition">
+                    直接結帳
+                </button>
+
+                <!-- Move to Handpicked / Saved Button -->
+                <button id="btn-move-action" onclick="executeMoveAction()" class="px-4 py-2 rounded bg-black text-white font-bold text-xs hover:bg-gray-900 active:scale-95 transition shadow-xs">
+                    列入精挑細選
+                </button>
+            </div>
+        </div>
+
+        <!-- 6. Bottom Navigation Bar (Fixed Bottom) -->
+        <nav class="fixed bottom-0 left-1/2 transform -translate-x-1/2 w-full max-w-md bg-white border-t border-gray-200 py-1.5 grid grid-cols-5 text-center text-[10px] text-gray-500 z-50">
+            <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
+                <a href="index.html" class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
+                    <i class="fa-regular fa-compass text-lg mb-0.5"></i>
+                    <span>購物</span>
+                </a>
+            </button>
+            <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
+                <i class="fa-solid fa-sliders text-lg mb-0.5"></i>
+                <span>類別</span>
+            </button>
+            <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
+                <i class="fa-solid fa-arrow-trend-up text-lg mb-0.5"></i>
+                <span>趨勢</span>
+            </button>
+            <button class="flex flex-col items-center justify-center text-black font-semibold relative">
+                <div class="relative inline-block">
+                    <i class="fa-solid fa-cart-shopping text-lg mb-0.5"></i>
+                    <span id="bottom-cart-badge" class="hidden absolute -top-1.5 -right-2.5 bg-brandOrange text-white text-[9px] font-bold px-1 rounded-full border border-white scale-90"></span>
+                </div>
+                <span>購物車</span>
+            </button>
+            <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
+                <i class="fa-regular fa-user text-lg mb-0.5"></i>
+                <span>我</span>
+            </button>
+        </nav>
+
+        <!-- Toast Notification Popup -->
+        <div id="toast" class="fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-gray-900/90 text-white text-xs px-4 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none z-50 flex items-center space-x-2 border border-gray-700/50">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-msg">已成功處理</span>
+        </div>
+
+    </div>
+
+   <script src="app.js"></script>
+</body>
+</html>

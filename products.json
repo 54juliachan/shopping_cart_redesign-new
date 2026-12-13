@@ -1,0 +1,952 @@
+{
+  "101": {
+    "id": "101",
+    "pageTitle": "商品詳情 - Manfinity EMRG 男士拼色羊羔絨外套",
+    "title": "Manfinity EMRG 對比色拼接拉鍊連帽夾克，秋冬款，灰色，短版拉鍊連帽衫",
+    "badge": "Trend",
+    "price": 486,
+    "originalPrice": 780,
+    "storeName": "Manfinity EMRG",
+    "storeLogo": "img/coat/coat01/101_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultColor": "灰色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "黑色",
+        "swatch": "img/coat/coat01/101-black01.png",
+        "images": [
+          "img/coat/coat01/101-black01.png",
+          "img/coat/coat01/101-black02.png",
+          "img/coat/coat01/101-black03.png",
+          "img/coat/coat01/101-black04.png",
+          "img/coat/coat01/101-black05.png",
+          "img/coat/coat01/101-black06.png",
+          "img/coat/coat01/101-black07.png"
+        ]
+      },
+      {
+        "name": "棕色",
+        "swatch": "img/coat/coat01/101-brown01.png",
+        "images": [
+          "img/coat/coat01/101-brown01.png",
+          "img/coat/coat01/101-brown02.png",
+          "img/coat/coat01/101-brown03.png",
+          "img/coat/coat01/101-brown04.png",
+          "img/coat/coat01/101-brown05.png",
+          "img/coat/coat01/101-brown06.png",
+          "img/coat/coat01/101-brown07.png"
+        ]
+      },
+      {
+        "name": "灰色",
+        "swatch": "img/coat/coat01/101-gray01.webp",
+        "images": [
+          "img/coat/coat01/101-gray01.webp",
+          "img/coat/coat01/101-gray02.avif",
+          "img/coat/coat01/101-gray03.avif",
+          "img/coat/coat01/101-gray04.avif",
+          "img/coat/coat01/101-gray05.avif",
+          "img/coat/coat01/101-gray06.avif",
+          "img/coat/coat01/101-gray07.avif",
+          "img/coat/coat01/101-gray08.avif"
+        ]
+      },
+      {
+        "name": "紅色",
+        "swatch": "img/coat/coat01/101-red01.png",
+        "images": [
+          "img/coat/coat01/101-red01.png",
+          "img/coat/coat01/101-red02.png",
+          "img/coat/coat01/101-red03.png",
+          "img/coat/coat01/101-red04.png",
+          "img/coat/coat01/101-red05.png",
+          "img/coat/coat01/101-red06.png",
+          "img/coat/coat01/101-red07.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+      "material": "羊羔絨",
+      "composition": "100% 聚酯纖維",
+      "style": "休閒街頭",
+      "pattern": "拼色"
+    },
+    "specs": {
+      "材質": "搖粒絨",
+      "成分": "100% 滌綸",
+      "細節": "貼布, 口袋, 拉鍊",
+      "合身類型": "寬鬆",
+      "領口": "連帽, 拉鍊",
+      "圖案": "撞色, 幾何, 繪圖",
+      "袖型": "落肩袖",
+      "風格": "休閒-時尚休閒",
+      "類型": "泰迪毛絨",
+      "下擺形狀": "常規",
+      "適用人群": "常規",
+      "顏色": "灰色",
+      "袖長": "長袖",
+      "長度": "常規",
+      "套裝數": "1件套",
+      "布料彈性": "無彈",
+      "護理說明/注意事項": "可機洗,可乾洗",
+      "成衣厚薄標準標籤": "秋季 (10-17/50-63)",
+      "是否透明": "否",
+      "SKU": "sm25070319416844997",
+      "商品編號": "152347676"
+    }
+  },
+  "102": {
+    "id": "102",
+    "pageTitle": "商品詳情 - Manfinity Hypemode 文字連帽衫",
+    "title": "Manfinity Hypemode 白色創意文字圖案刺繡金屬拉鍊連帽衫",
+    "badge": "Trend",
+    "price": 275,
+    "originalPrice": 412,
+    "storeName": "Manfinity Hypemode",
+    "storeLogo": "img/coat/coat02/102_logo.jpg",
+    "storeStats": "97% 滿意評價 · 熱銷商品 800+",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultColor": "灰色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "灰色",
+        "swatch": "img/coat/coat02/102-gray01.png",
+        "images": [
+          "img/coat/coat02/102-gray01.png",
+          "img/coat/coat02/102-gray02.png",
+          "img/coat/coat02/102-gray03.png",
+          "img/coat/coat02/102-gray04.png",
+          "img/coat/coat02/102-gray05.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+      "material": "毛絨抓絨",
+      "composition": "65% 棉, 35% 聚酯纖維",
+      "style": "街頭潮流",
+      "pattern": "刺繡 / 印花"
+    },
+    "specs": {
+      "材質": "針織面料",
+      "成分": "100% 滌綸",
+      "細節": "抽繩, 口袋, 拉鍊",
+      "合身類型": "寬鬆",
+      "領口": "連帽, 拉鍊",
+      "圖案": "繪圖, 字母",
+      "袖型": "落肩袖",
+      "風格": "先鋒潮流-街頭休閒, 休閒-基本款",
+      "類型": "拉鍊連帽衫",
+      "下擺形狀": "下擺收口",
+      "適用人群": "中性",
+      "顏色": "淺灰色",
+      "袖長": "長袖",
+      "長度": "常規",
+      "套裝數": "1件套",
+      "布料彈性": "低彈",
+      "是否加絨": "是",
+      "護理說明/注意事項": "手洗,不可乾洗",
+      "成衣厚薄標準標籤": "冬季款(10/50以下)",
+      "是否透明": "否",
+      "SKU": "sm260630192786825146369",
+      "商品編號": "152347677"
+    }
+  },
+  "103": {
+    "id": "103",
+    "pageTitle": "商品詳情 - PAVTROS 復古連帽衛衣",
+    "title": "PAVTROS 街頭服飾，復古風，連帽衛衣，針織連帽開衫，運動服，鮑文絨面面料，奢華品質，品牌標誌，個性化訂製，街頭服飾，休閒，時尚，返校季，節日禮物，禮物",
+    "badge": "Trend",
+    "price": 486,
+    "originalPrice": 780,
+    "storeName": "PAVTROS",
+    "storeLogo": "img/coat/coat03/103_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultColor": "灰色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "黑色",
+        "swatch": "img/coat/coat01/101-black01.png",
+        "images": [
+          "img/coat/coat03/103-black01.png",
+          "img/coat/coat03/103-black02.png",
+          "img/coat/coat03/103-black03.png",
+          "img/coat/coat03/103-black04.png",
+          "img/coat/coat03/103-black05.png",
+          "img/coat/coat03/103-black06.png",
+          "img/coat/coat03/103-black07.png",
+            "img/coat/coat03/103-black08.png"
+        ]
+      },
+      {
+        "name": "紅色",
+        "swatch": "img/coat/coat03/103-red01.png",
+        "images": [
+          "img/coat/coat03/103-red01.png",
+          "img/coat/coat03/103-red02.png",
+          "img/coat/coat03/103-red03.png",
+          "img/coat/coat03/103-red04.png",
+          "img/coat/coat03/103-red05.png",
+          "img/coat/coat03/103-red06.png",
+            "img/coat/coat03/103-red07.png"
+        ]
+      },
+      {
+        "name": "灰色",
+        "swatch": "img/coat/coat03/103-gray01.png",
+        "images": [
+          "img/coat/coat03/103-gray01.png",
+          "img/coat/coat03/103-gray02.png",
+          "img/coat/coat03/103-gray03.png",
+          "img/coat/coat03/103-gray04.png",
+          "img/coat/coat03/103-gray05.png",
+          "img/coat/coat03/103-gray06.png",
+          "img/coat/coat03/103-gray07.png",
+          "img/coat/coat03/103-gray08.png",
+          "img/coat/coat03/103-gray09.png"
+        ]
+      },
+      {
+        "name": "綠色",
+        "swatch": "img/coat/coat03/103-green01.png",
+        "images": [
+          "img/coat/coat03/103-green01.png",
+          "img/coat/coat03/103-green02.png",
+          "img/coat/coat03/103-green03.png",
+          "img/coat/coat03/103-green04.png",
+          "img/coat/coat03/103-green05.png",
+          "img/coat/coat03/103-green06.png",
+          "img/coat/coat03/103-green07.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+      "material": "織物",
+      "composition": "100% 滌綸",
+      "style": "運動戶外",
+      "pattern": "拼色"
+    },
+    "specs": {
+      "材質": "織物",
+      "成分": "100% 滌綸",
+      "細節": "口袋, 拉鍊, 羅紋針織",
+      "合身類型": "超寬鬆",
+      "領口": "連帽, 拉鍊",
+      "圖案": "撞色",
+      "袖型": "常規袖",
+      "風格": "運動戶外-健身通勤",
+      "類型": "拉鍊連帽衫",
+      "下擺形狀": "常規",
+      "適用人群": "常規",
+      "節日": "萬聖節",
+      "顏色": "綠色",
+      "袖長": "長袖",
+      "長度": "短",
+      "套裝數": "1件套",
+      "布料彈性": "低彈",
+      "護理說明/注意事項": "可機洗,可乾洗",
+      "成衣厚薄標準標籤": "秋季 (10-17/50-63)",
+      "是否透明": "否",
+      "SKU": "sm260916115075297350268",
+      "商品編號": "152347678"
+    }
+  },
+  "104": {
+    "id": "104",
+    "pageTitle": "商品詳情 - 灰色條紋運動夾克",
+    "title": "灰色字母條紋運動衫秋季夾克休閒街頭風日常百搭",
+    "badge": "Trend",
+    "price": 202,
+    "originalPrice": 346,
+    "storeName": "SHEIN EVRYDAY Kids",
+    "storeLogo": "img/coat/coat04/104_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "13Y(152-158cm)",
+      "14Y(158-162cm)",
+      "15Y(162-166cm)",
+      "16Y(166-170cm)"
+    ],
+    "defaultColor": "灰色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "黑色",
+        "swatch": "img/coat/coat01/101-black01.png",
+        "images": [
+          "img/coat/coat04/104-black01.png",
+          "img/coat/coat04/104-black02.png",
+          "img/coat/coat04/104-black03.png",
+          "img/coat/coat04/104-black04.png",
+          "img/coat/coat04/104-black05.png",
+          "img/coat/coat04/104-black06.png"
+        ]
+      },
+      {
+        "name": "灰色",
+        "swatch": "img/coat/coat04/104-gray01.png",
+        "images": [
+          "img/coat/coat04/104-gray01.png",
+          "img/coat/coat04/104-gray02.png",
+          "img/coat/coat04/104-gray03.png",
+          "img/coat/coat04/104-gray04.png",
+          "img/coat/coat04/104-gray05.png",
+          "img/coat/coat04/104-gray06.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "滌綸",
+  "composition": "100% 滌綸",
+  "style": "日常休閒",
+  "pattern": "字母, 條紋"
+    },
+    "specs": {
+  "細節": "貼布, 拉鍊, 口袋",
+  "領口": "連帽",
+  "圖案": "字母, 條紋",
+  "袖型": "落肩袖",
+  "風格": "日常休閒",
+  "類型": "開襟",
+  "下擺形狀": "下擺收口",
+  "是否加絨": "是",
+  "顏色": "灰色",
+  "袖長": "七分袖",
+  "長度": "常規",
+  "合身類型": "寬鬆",
+  "布料彈性": "低彈",
+  "材質": "滌綸",
+  "成分": "100% 滌綸",
+  "護理說明/注意事項": "可機洗,不可乾洗",
+  "內襯": "無內襯",
+  "是否透明": "否",
+  "SKU": "sk260703174602296713709"
+}
+  },
+  "105": {
+    "id": "105",
+    "pageTitle": "商品詳情 - 純色抽繩連帽衫",
+    "title": "INAWLY 純色拉鍊抽繩保暖連帽衫，長袖上衣，適合畢業季、教師節、秋季返校季穿著",
+    "badge": "Trend",
+    "price": 274,
+    "originalPrice": 302,
+    "storeName": "INAWLY",
+    "storeLogo": "img/coat/coat04/105_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultColor": "灰色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "黑色",
+        "swatch": "img/coat/coat05/105-black01.png",
+        "images": [
+          "img/coat/coat05/105-black01.png",
+          "img/coat/coat05/105-black02.png",
+          "img/coat/coat05/105-black03.png",
+          "img/coat/coat05/105-black04.png"
+        ]
+      },
+      {
+        "name": "灰色",
+        "swatch": "img/coat/coat05/105-gray01.png",
+        "images": [
+          "img/coat/coat05/105-gray01.png",
+          "img/coat/coat05/105-gray02.png",
+          "img/coat/coat05/105-gray03.png",
+          "img/coat/coat05/105-gray04.png",
+          "img/coat/coat05/105-gray05.png"
+        ]
+      },
+      {
+        "name": "白色",
+        "swatch": "img/coat/coat05/105-white01.png",
+        "images": [
+          "img/coat/coat05/105-white01.png",
+          "img/coat/coat05/105-white02.png",
+          "img/coat/coat05/105-white03.png",
+          "img/coat/coat05/105-white04.png"
+        ]
+      },
+      {
+        "name": "紅色",
+        "swatch": "img/coat/coat05/105-red01.png",
+        "images": [
+          "img/coat/coat05/105-red01.png",
+          "img/coat/coat05/105-red02.png",
+          "img/coat/coat05/105-red03.png",
+          "img/coat/coat05/105-red04.png"
+        ]
+      },
+      {
+        "name": "玫紅色",
+        "swatch": "img/coat/coat05/105-pink01.png",
+        "images": [
+          "img/coat/coat05/105-pink01.png",
+          "img/coat/coat05/105-pink02.png",
+          "img/coat/coat05/105-pink03.png",
+          "img/coat/coat05/105-pink04.png"
+        ]
+      },
+      {
+        "name": "綠色",
+        "swatch": "img/coat/coat05/105-green01.png",
+        "images": [
+          "img/coat/coat05/105-green01.png",
+          "img/coat/coat05/105-green02.png",
+          "img/coat/coat05/105-green03.png",
+          "img/coat/coat05/105-green04.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "織物",
+  "composition": "100% 滌綸",
+  "style": "日常休閒",
+  "pattern": "純色"
+    },
+    "specs": {
+  "領口": "連帽",
+  "圖案": "純色",
+  "袖型": "落肩袖",
+  "是否加絨": "否",
+  "下擺形狀": "常規",
+  "節日": "教師節, 開學/畢業季",
+  "顏色": "玫紅色",
+  "細節": "抽繩, 口袋, 拉鍊",
+  "風格": "休閒",
+  "場合": "居家, 日常",
+  "類型": "開襟",
+  "內襯": "無內襯",
+  "袖長": "長袖",
+  "是否透明": "否",
+  "長度": "常規",
+  "合身類型": "超寬鬆",
+  "布料彈性": "低彈",
+  "成分": "100% 滌綸",
+  "材質": "織物",
+  "護理說明/注意事項": "可機洗,可乾洗",
+  "成衣厚薄標準標籤": "春季/秋季 (18-25°C/63-77)",
+  "SKU": "sw2108130801058568"
+}
+  },
+  "106": {
+    "id": "106",
+    "pageTitle": "商品詳情 - 純色抽繩連帽衫",
+    "title": "INAWLY 純色拉鍊抽繩保暖連帽衫，長袖上衣，適合畢業季、教師節、秋季返校季穿著",
+    "badge": "Trend",
+    "price": 420,
+    "originalPrice": 609,
+    "storeName": "Yiwu clothing",
+    "storeLogo": "img/coat/coat06/106_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultColor": "灰色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "灰色",
+        "swatch": "img/coat/coat06/106-gray01.png",
+        "images": [
+          "img/coat/coat06/106-gray01.png",
+          "img/coat/coat06/106-gray02.png",
+          "img/coat/coat06/106-gray03.png",
+          "img/coat/coat06/106-gray04.png",
+          "img/coat/coat06/106-gray05.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "針織面料",
+  "composition": "100% 滌綸",
+  "style": "日常休閒",
+  "pattern": "純色"
+    },
+    "specs": {
+  "領口": "連帽",
+  "袖型": "常規袖",
+  "下擺形狀": "常規",
+  "是否加絨": "否",
+  "節日": "萬聖節, 感恩節, 返校季",
+  "顏色": "灰色",
+  "細節": "拉鍊",
+  "風格": "休閒",
+  "場合": "日常",
+  "袖長": "長袖",
+  "長度": "短",
+  "合身類型": "寬鬆",
+  "布料彈性": "中度彈力",
+  "材質": "針織面料",
+  "成分": "100% 滌綸",
+  "護理說明/注意事項": "可機洗,可乾洗",
+  "是否透明": "否",
+  "SKU": "sz25060553484847575"
+}
+  },
+  "201": {
+    "id": "201",
+    "pageTitle": "商品詳情 - 針織休閒T恤",
+    "title": "Manfinity BRENVOR 休閒T恤，寬鬆版型，日常休閒穿著，針織紋理面料",
+    "badge": "Trend",
+    "price": 117,
+    "originalPrice": 312,
+    "storeName": "Manfinity BRENVOR",
+    "storeLogo": "img/shirt/shirt01/201_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultColor": "白色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "白色",
+        "swatch": "img/shirt/shirt01/201-white01.png",
+        "images": [
+          "img/shirt/shirt01/201-white01.png",
+          "img/shirt/shirt01/201-white02.png",
+          "img/shirt/shirt01/201-white03.png",
+          "img/shirt/shirt01/201-white04.png",
+          "img/shirt/shirt01/201-white05.png",
+            "img/shirt/shirt01/201-white06.png",
+            "img/shirt/shirt01/201-white07.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "針織面料",
+  "composition": "96% 滌綸, 4% 彈力纖維",
+  "style": "休閒-基本款",
+  "pattern": "純色"
+    },
+"specs": {
+  "細節": "貼布",
+  "圖案": "字母",
+  "季節": "夏",
+  "袖型": "常規袖",
+  "風格": "休閒-基本款",
+  "下擺形狀": "常規",
+  "適用人群": "常規",
+  "顏色": "白色",
+  "領口": "小圓領",
+  "袖長": "短袖",
+  "長度": "常規",
+  "合身類型": "合體",
+  "布料彈性": "低彈",
+  "材質": "針織面料",
+  "成分": "96% 滌綸, 4% 彈力纖維",
+  "護理說明/注意事項": "可機洗,不可乾洗",
+  "是否透明": "否",
+  "SKU": "sm251205546364114030"
+}
+  },
+    "202": {
+    "id": "202",
+    "pageTitle": "商品詳情 - 圓領寬鬆T恤",
+    "title": "SUMWON 寬鬆圓領短袖休閒日常基本款T恤",
+    "badge": "Trend",
+    "price": 207,
+    "originalPrice": 459,
+    "storeName": "SUMWON",
+    "storeLogo": "img/shirt/shirt02/202_logo.png",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultColor": "白色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "白色",
+        "swatch": "img/shirt/shirt02/202-white01.png",
+        "images": [
+          "img/shirt/shirt02/202-white01.png",
+          "img/shirt/shirt02/202-white02.png",
+          "img/shirt/shirt02/202-white03.png",
+          "img/shirt/shirt02/202-white04.png",
+          "img/shirt/shirt02/202-white05.png",
+            "img/shirt/shirt02/202-white06.png",
+            "img/shirt/shirt02/202-white07.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "針織面料",
+  "composition": "100% 滌綸",
+  "style": "休閒-基本款",
+  "pattern": "純色"
+    },
+"specs": {
+  "圖案": "純色",
+  "季節": "夏",
+  "袖型": "落肩袖",
+  "風格": "休閒-基本款",
+  "下擺形狀": "常規",
+  "適用人群": "中性, 常規",
+  "顏色": "白色",
+  "領口": "小圓領",
+  "袖長": "短袖",
+  "長度": "常規",
+  "合身類型": "寬鬆",
+  "布料彈性": "中度彈力",
+  "材質": "針織面料",
+  "成分": "100% 滌綸",
+  "護理說明/注意事項": "可機洗,可乾洗",
+  "是否透明": "否",
+  "SKU": "sm260320095468227982509"
+}
+  },
+    "203": {
+    "id": "203",
+    "pageTitle": "商品詳情 - 時尚百搭T恤",
+    "title": "AXEPEAK 休閒寬鬆舒適時尚百搭T恤",
+    "badge": "Trend",
+    "price": 207,
+    "originalPrice": 459,
+    "storeName": "AXEPEAK",
+    "storeLogo": "img/shirt/shirt03/203_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultColor": "白色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "白色",
+        "swatch": "img/shirt/shirt03/203-white01.png",
+        "images": [
+          "img/shirt/shirt03/203-white01.png",
+          "img/shirt/shirt03/203-white02.png",
+          "img/shirt/shirt03/203-white03.png",
+          "img/shirt/shirt03/203-white04.png",
+          "img/shirt/shirt03/203-white05.png",
+            "img/shirt/shirt03/203-white06.png"
+        ]
+      },
+      {
+        "name": "紅色",
+        "swatch": "img/shirt/shirt03/203-red01.png",
+        "images": [
+          "img/shirt/shirt03/203-red01.png",
+          "img/shirt/shirt03/203-red02.png",
+          "img/shirt/shirt03/203-red03.png",
+          "img/shirt/shirt03/203-red04.png",
+          "img/shirt/shirt03/203-red05.png",
+            "img/shirt/shirt03/203-red06.png"
+        ]
+      },
+      {
+        "name": "黑色",
+        "swatch": "img/shirt/shirt03/203-black01.png",
+        "images": [
+          "img/shirt/shirt03/203-black01.png",
+          "img/shirt/shirt03/203-black02.png",
+          "img/shirt/shirt03/203-black03.png",
+          "img/shirt/shirt03/203-black04.png",
+          "img/shirt/shirt03/203-black05.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "針織面料",
+  "composition": "100% 滌綸",
+  "style": "運動休閒",
+  "pattern": "純色"
+    },
+"specs": {
+  "細節": "貼布, 羅紋針織",
+  "圖案": "幾何, 字母",
+  "季節": "夏",
+  "袖型": "插肩袖",
+  "風格": "運動戶外-運動休閒",
+  "下擺形狀": "常規",
+  "適用人群": "常規",
+  "顏色": "酒紅色",
+  "領口": "小圓領",
+  "袖長": "半袖",
+  "長度": "短",
+  "合身類型": "寬鬆",
+  "布料彈性": "無彈",
+  "材質": "針織面料",
+  "成分": "100% 滌綸",
+  "護理說明/注意事項": "可機洗,可乾洗",
+  "是否透明": "否",
+  "SKU": "sm260512214790919664378"
+}
+  },
+      "204": {
+    "id": "204",
+    "pageTitle": "商品詳情 - 字母壓花T恤",
+    "title": "Daypath 休閒純色字母壓花T恤，夏季",
+    "badge": "Trend",
+    "price": 207,
+    "originalPrice": 459,
+    "storeName": "Daypath",
+    "storeLogo": "img/shirt/shirt04/204_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultColor": "白色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "白色",
+        "swatch": "img/shirt/shirt04/204-white01.png",
+        "images": [
+          "img/shirt/shirt04/204-white01.png",
+          "img/shirt/shirt04/204-white02.png",
+          "img/shirt/shirt04/204-white03.png",
+          "img/shirt/shirt04/204-white04.png",
+          "img/shirt/shirt04/204-white05.png",
+            "img/shirt/shirt04/204-white06.png",
+            "img/shirt/shirt04/204-white07.png",
+            "img/shirt/shirt04/204-white08.png",
+            "img/shirt/shirt04/204-white09.png"
+        ]
+      },
+      {
+        "name": "紅色",
+        "swatch": "img/shirt/shirt04/204-red01.png",
+        "images": [
+          "img/shirt/shirt04/204-red01.png",
+          "img/shirt/shirt04/204-red02.png",
+          "img/shirt/shirt04/204-red03.png",
+          "img/shirt/shirt04/204-red04.png",
+          "img/shirt/shirt04/204-red05.png"
+        ]
+      },
+      {
+        "name": "藍色",
+        "swatch": "img/shirt/shirt04/204-blue01.png",
+        "images": [
+          "img/shirt/shirt04/204-blue01.png",
+          "img/shirt/shirt04/204-blue02.png",
+          "img/shirt/shirt04/204-blue03.png",
+          "img/shirt/shirt04/204-blue04.png",
+          "img/shirt/shirt04/204-blue05.png"
+        ]
+      },
+      {
+        "name": "黑色",
+        "swatch": "img/shirt/shirt04/204-black01.png",
+        "images": [
+          "img/shirt/shirt04/204-black01.png",
+          "img/shirt/shirt04/204-black02.png",
+          "img/shirt/shirt04/204-black03.png",
+          "img/shirt/shirt04/204-black04.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "針織面料",
+  "composition": "95% 滌綸, 5% 彈力纖維",
+  "style": "時尚休閒",
+  "pattern": "純色"
+    },
+"specs": {
+  "圖案": "字母",
+  "季節": "春/秋, 夏",
+  "袖型": "落肩袖",
+  "風格": "休閒-時尚休閒",
+  "下擺形狀": "常規",
+  "適用人群": "常規",
+  "顏色": "黑色",
+  "領口": "小圓領",
+  "袖長": "短袖",
+  "長度": "常規",
+  "合身類型": "合體",
+  "布料彈性": "低彈",
+  "材質": "滌綸",
+  "成分": "95% 滌綸, 5% 彈力纖維",
+  "護理說明/注意事項": "手洗,不可乾洗",
+  "是否透明": "否",
+  "SKU": "sm260522173241265129610"
+}
+  },
+    "205": {
+    "id": "205",
+    "pageTitle": "商品詳情 - 刺繡水洗短袖T恤",
+    "title": "PAVTROS 休閒刺繡水洗短袖T恤，白色，夏季，基礎款，度假，復古街頭風，棉質，情人節，Y2K，狂歡節",
+    "badge": "Trend",
+    "price": 207,
+    "originalPrice": 459,
+    "storeName": "PAVTROS",
+    "storeLogo": "img/coat/coat03/103_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultColor": "白色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "白色",
+        "swatch": "img/shirt/shirt05/205-white01.png",
+        "images": [
+          "img/shirt/shirt05/205-white01.png",
+          "img/shirt/shirt05/205-white02.png",
+          "img/shirt/shirt05/205-white03.png",
+          "img/shirt/shirt05/205-white04.png",
+          "img/shirt/shirt05/205-white05.png",
+            "img/shirt/shirt05/205-white06.png",
+            "img/shirt/shirt05/205-white07.png",
+            "img/shirt/shirt05/205-white08.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "針織面料",
+  "composition": "70% 棉, 30% 滌綸",
+  "style": "休閒-基本款",
+  "pattern": "純色"
+    },
+"specs": {
+  "細節": "刺繡",
+  "圖案": "繪圖",
+  "季節": "夏, 秋/冬",
+  "袖型": "落肩袖",
+  "風格": "休閒-基本款",
+  "下擺形狀": "常規",
+  "適用人群": "中性",
+  "節日": "萬聖節",
+  "顏色": "白色",
+  "領口": "小圓領",
+  "袖長": "短袖",
+  "長度": "短",
+  "合身類型": "寬鬆",
+  "布料彈性": "低彈",
+  "材質": "滌綸",
+  "成分": "70% 棉, 30% 滌綸",
+  "護理說明/注意事項": "可機洗,可乾洗",
+  "是否透明": "否",
+  "SKU": "sm251205036933953320"
+}
+  },
+      "206": {
+    "id": "206",
+    "pageTitle": "商品詳情 - 純色休閒T恤",
+    "title": "圓領短袖純色休閒T 恤，簡約時尚，適合日常穿著，春夏",
+    "badge": "Trend",
+    "price": 207,
+    "originalPrice": 459,
+    "storeName": "FUMIN",
+    "storeLogo": "img/shirt/shirt06/206_logo.png",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "M",
+      "L",
+      "XL",
+        "XXL",
+        "XXXL"
+    ],
+    "defaultColor": "白色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "白色",
+        "swatch": "img/shirt/shirt06/206-white01.png",
+        "images": [
+          "img/shirt/shirt06/206-white01.png",
+          "img/shirt/shirt06/206-white02.png",
+          "img/shirt/shirt06/206-white03.png",
+          "img/shirt/shirt06/206-white04.png",
+          "img/shirt/shirt06/206-white05.png",
+            "img/shirt/shirt06/206-white06.png"
+        ]
+      },
+      {
+        "name": "黑色",
+        "swatch": "img/shirt/shirt06/206-black01.png",
+        "images": [
+          "img/shirt/shirt06/206-black01.png",
+          "img/shirt/shirt06/206-black02.png",
+          "img/shirt/shirt06/206-black03.png",
+          "img/shirt/shirt06/206-black04.png",
+          "img/shirt/shirt06/206-black05.png",
+            "img/shirt/shirt06/206-black06.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "針織面料",
+  "composition": "95% 滌綸, 5% 彈力纖維",
+  "style": "休閒-基本款",
+  "pattern": "純色"
+    },
+"specs": {
+  "細節": "貼布",
+  "季節": "夏",
+  "袖型": "落肩袖",
+  "下擺形狀": "常規",
+  "節日": "萬聖節",
+  "顏色": "黑色",
+  "領口": "小圓領",
+  "袖長": "短袖",
+  "長度": "常規",
+  "合身類型": "寬鬆",
+  "布料彈性": "低彈",
+  "材質": "織物",
+  "成分": "95% 滌綸, 5% 彈力纖維",
+  "護理說明/注意事項": "手洗或乾洗",
+  "是否加絨": "否",
+  "是否透明": "否",
+  "SKU": "sm2406244398816959"
+}
+  }
+}
