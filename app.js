@@ -4,8 +4,11 @@
 const NEW_CART_STORAGE_KEY = 'shein_sim_new_cart_v1';
 
 // 預設初始商品資料（預設全數放在「隨手暫存」，「精挑細選」為空）
+// 每個商品的 category 欄位即為「品項」分類名稱，相同 category 的商品在切換為「品項」模式時會自動合併在同一組
 const defaultNewCartState = {
     currentTab: 'saved', // 'saved' (隨手暫存) 或 'handpicked' (精挑細選)
+    sortOrder: 'newest', // 'newest' (由新至舊) 或 'oldest' (由舊至新)
+    groupBy: 'store',    // 'store' (店鋪) 或 'category' (品項)
     savedItems: [
         {
             storeId: "store-brenvor",
@@ -13,6 +16,7 @@ const defaultNewCartState = {
             items: [
                 {
                     id: 1001,
+                    category: "配件帽飾",
                     title: "波士頓卡車帽，個人化字母做舊水洗刺繡棒球帽，街頭時尚五片帽，戶外防曬休閒帽，適合春季、秋季、旅行、海灘等場合。",
                     variant: "黑色 / F",
                     variantColor: "#000000",
@@ -30,6 +34,7 @@ const defaultNewCartState = {
             items: [
                 {
                     id: 1002,
+                    category: "保暖圍巾",
                     title: "極簡百搭高級純色仿羊絨細流蘇圍巾，時尚柔軟披肩，保暖護頸，適合搭配與裝飾",
                     variant: "白色 / F",
                     variantColor: "#e5e5e5",
@@ -41,6 +46,7 @@ const defaultNewCartState = {
                 },
                 {
                     id: 1004,
+                    category: "保暖圍巾",
                     title: "灰藍格紋流蘇圍巾，英式復古加厚保暖頸圍，百搭商務大衣，禮物首選",
                     variant: "杏色 / S",
                     variantColor: "#fde68a",
@@ -58,6 +64,7 @@ const defaultNewCartState = {
             items: [
                 {
                     id: 1003,
+                    category: "休閒長褲",
                     title: "大學休閒街頭風寬鬆百搭情侶寬腿牛仔褲",
                     variant: "藍色 / M",
                     variantColor: "#397098",
@@ -75,6 +82,7 @@ const defaultNewCartState = {
             items: [
                 {
                     id: 1011,
+                    category: "日常包袋",
                     title: "極簡純色復古斜挎托特包 休閒日常通勤旅行學生包",
                     variant: "黑色 / F",
                     variantColor: "#000000",
@@ -92,6 +100,7 @@ const defaultNewCartState = {
             items: [
                 {
                     id: 1012,
+                    category: "日常包袋",
                     title: "時尚純色單肩包 個性休閒斜挎包 大容量餃子包 韓系時尚後背包",
                     variant: "藍色 / M",
                     variantColor: "#397098",
@@ -109,6 +118,7 @@ const defaultNewCartState = {
             items: [
                 {
                     id: 1005,
+                    category: "針織毛衣",
                     title: "字母圖案圓領毛衣，秋冬款長袖上衣，學院風校外街頭穿搭",
                     variant: "深藍色 / M",
                     variantColor: "#062a54",
@@ -120,6 +130,7 @@ const defaultNewCartState = {
                 },
                 {
                     id: 1006,
+                    category: "針織毛衣",
                     title: "男士圖案毛衣，秋冬款，長袖上衣",
                     variant: "藍白色 / L",
                     variantColor: "#f5f5f4",
@@ -137,6 +148,7 @@ const defaultNewCartState = {
             items: [
                 {
                     id: 1007,
+                    category: "日常包袋",
                     title: "新款可折疊購物袋，适合日常購物與雜貨",
                     variant: "黑色 / F",
                     variantColor: "#000000",
@@ -154,6 +166,7 @@ const defaultNewCartState = {
             items: [
                 {
                     id: 1008,
+                    category: "休閒衛衣",
                     title: "SHEIN EZwear 街頭風字母印花寬鬆衛衣",
                     variant: "深灰色 / L",
                     variantColor: "#52525b",
@@ -171,6 +184,7 @@ const defaultNewCartState = {
             items: [
                 {
                     id: 1009,
+                    category: "針織毛衣",
                     title: "ROMWE Street Life 休閒寬鬆圓領長袖套頭毛衣，秋冬",
                     variant: "卡其色 / M",
                     variantColor: "#d6d3d1",
@@ -188,6 +202,7 @@ const defaultNewCartState = {
             items: [
                 {
                     id: 1010,
+                    category: "休閒衛衣",
                     title: "休閒毛茸茸運動撞色拼接賽車連帽衛衣，秋冬長袖上衣，Y2K復古寬鬆街頭風，適合假期穿著",
                     variant: "經典黑 / 均碼",
                     variantColor: "#171717",
@@ -203,6 +218,14 @@ const defaultNewCartState = {
     handpickedItems: []
 };
 
+// 預設商品品項對照表（用於舊 localStorage 資料自動補齊 category）
+const defaultItemCategoryMap = {};
+defaultNewCartState.savedItems.forEach(store => {
+    store.items.forEach(item => {
+        defaultItemCategoryMap[item.id] = item.category;
+    });
+});
+
 // 從 localStorage 讀取新購物車資料
 function loadCartData() {
     try {
@@ -210,6 +233,16 @@ function loadCartData() {
         if (saved) {
             const parsed = JSON.parse(saved);
             if (parsed && Array.isArray(parsed.savedItems) && Array.isArray(parsed.handpickedItems)) {
+                if (!parsed.sortOrder) parsed.sortOrder = 'newest';
+                if (!parsed.groupBy) parsed.groupBy = 'store';
+                // 向下相容：若舊暫存資料缺少 category 欄位則自動補上
+                [...parsed.savedItems, ...parsed.handpickedItems].forEach(store => {
+                    (store.items || []).forEach(item => {
+                        if (!item.category) {
+                            item.category = defaultItemCategoryMap[item.id] || '其他商品';
+                        }
+                    });
+                });
                 return parsed;
             }
         }
@@ -303,6 +336,56 @@ function switchTab(tabName) {
     renderCart();
 }
 
+// 切換購物車分組分類：「店鋪 (store)」與「品項 (category)」
+function toggleCartGroupBy() {
+    cartData.groupBy = cartData.groupBy === 'category' ? 'store' : 'category';
+    saveCartData(cartData);
+    renderCart();
+    const label = cartData.groupBy === 'category' ? '品項' : '店鋪';
+    showToast(`已切換為依「${label}」分類`, 'fa-layer-group', 'text-white');
+}
+
+// 切換購物車排序方式：「由新至舊 (newest)」與「由舊至新 (oldest)」
+function toggleCartSortOrder() {
+    cartData.sortOrder = cartData.sortOrder === 'oldest' ? 'newest' : 'oldest';
+    saveCartData(cartData);
+    renderCart();
+    const label = cartData.sortOrder === 'oldest' ? '由舊至新' : '由新至舊';
+    showToast(`已切換為「${label}」排序`, 'fa-arrow-down-up-across-line', 'text-white');
+}
+
+// 將當前分頁商品整理成「依品項分組」的卡片陣列（不破壞原本 store 結構）
+function buildCategoryGroups(rawStores, isOldestFirst) {
+    const categoryMap = new Map();
+
+    rawStores.forEach(store => {
+        (store.items || []).forEach(item => {
+            const catName = (item.category && String(item.category).trim()) || '其他商品';
+            if (!categoryMap.has(catName)) {
+                categoryMap.set(catName, {
+                    groupKey: catName,
+                    groupTitle: catName,
+                    items: []
+                });
+            }
+            categoryMap.get(catName).items.push(item);
+        });
+    });
+
+    let groups = Array.from(categoryMap.values());
+    if (isOldestFirst) {
+        groups = groups.reverse();
+    }
+
+    groups.forEach(group => {
+        if (isOldestFirst) {
+            group.items = [...group.items].reverse();
+        }
+    });
+
+    return groups;
+}
+
 // 渲染新購物車介面 (new_cart.html)
 function renderCart() {
     updateCartBadges(cartData);
@@ -310,6 +393,19 @@ function renderCart() {
     if (!container) return; // 非購物車頁面僅更新徽章後返回
 
     const isSaved = cartData.currentTab === 'saved';
+    const isOldestFirst = cartData.sortOrder === 'oldest';
+    const isCategoryMode = cartData.groupBy === 'category';
+
+    // 同步更新分類與排序按鈕上的文字
+    const groupByLabel = document.getElementById('group-by-label');
+    if (groupByLabel) {
+        groupByLabel.textContent = isCategoryMode ? '品項' : '店鋪';
+    }
+
+    const sortLabel = document.getElementById('sort-order-label');
+    if (sortLabel) {
+        sortLabel.textContent = isOldestFirst ? '由舊至新' : '由新至舊';
+    }
 
     // 同步雙分頁按鈕外觀狀態
     const tabSaved = document.getElementById('tab-saved');
@@ -331,9 +427,22 @@ function renderCart() {
     }
 
     container.innerHTML = '';
-    const activeStores = getActiveTabStores().filter(store => store.items && store.items.length > 0);
+    const rawStores = getActiveTabStores().filter(store => store.items && store.items.length > 0);
 
-    if (activeStores.length === 0) {
+    // 依據分類模式（店鋪 vs 品項）與排序設定產生顯示卡片群組
+    let displayGroups = [];
+    if (isCategoryMode) {
+        displayGroups = buildCategoryGroups(rawStores, isOldestFirst);
+    } else {
+        const orderedStores = isOldestFirst ? [...rawStores].reverse() : rawStores;
+        displayGroups = orderedStores.map(store => ({
+            groupKey: store.storeId,
+            groupTitle: store.storeName,
+            items: isOldestFirst ? [...store.items].reverse() : store.items
+        }));
+    }
+
+    if (displayGroups.length === 0) {
         container.innerHTML = `
             <div class="py-16 text-center text-gray-400">
                 <i class="fa-solid fa-basket-shopping text-4xl mb-3 opacity-40"></i>
@@ -341,13 +450,14 @@ function renderCart() {
             </div>
         `;
     } else {
-        activeStores.forEach(store => {
-            const storeSection = document.createElement('div');
-            storeSection.className = 'bg-white rounded-lg p-3 shadow-xs space-y-3';
-            const isStoreSelected = store.items.length > 0 && store.items.every(i => i.selected);
+        displayGroups.forEach(group => {
+            const groupSection = document.createElement('div');
+            groupSection.className = 'bg-white rounded-lg p-3 shadow-xs space-y-3';
+            const isGroupSelected = group.items.length > 0 && group.items.every(i => i.selected);
+            const escapedKey = String(group.groupKey).replace(/'/g, "\\'");
 
             let itemsHtml = '';
-            store.items.forEach(item => {
+            group.items.forEach(item => {
                 const pId = item.productId ? String(item.productId) : '';
                 itemsHtml += `
                     <div class="flex items-center space-x-2 py-2 border-b border-gray-100 last:border-0">
@@ -395,23 +505,39 @@ function renderCart() {
                 `;
             });
 
-            storeSection.innerHTML = `
-                <!-- 商店標頭 -->
-                <div class="flex items-center space-x-2 pb-2 border-b border-gray-100">
-                    <div class="custom-checkbox ${isStoreSelected ? 'checked' : ''}" onclick="toggleStoreSelect('${store.storeId}')"></div>
-                    <i class="fa-solid fa-shop text-xs text-black"></i>
-                    <span onclick="toggleStoreSelect('${store.storeId}')" class="text-xs font-bold text-black flex items-center space-x-1 cursor-pointer">
-                        <span>${store.storeName}</span>
-                        <i class="fa-solid fa-chevron-right text-[9px] text-gray-500"></i>
-                    </span>
-                </div>
-                <!-- 商店內商品清單 -->
+            // 群組標頭（店鋪模式顯示商店圖示，品項模式顯示 # 品項名稱）
+            const headerHtml = isCategoryMode
+                ? `
+                    <div class="flex items-center justify-between pb-2 border-b border-gray-100">
+                        <div class="flex items-center space-x-2">
+                            <div class="custom-checkbox ${isGroupSelected ? 'checked' : ''}" onclick="toggleGroupSelect('${escapedKey}')"></div>
+                            <span onclick="toggleGroupSelect('${escapedKey}')" class="text-xs font-bold text-black flex items-center space-x-1 cursor-pointer">
+                                <span class="text-sm font-extrabold">#</span>
+                                <span>${group.groupTitle}</span>
+                            </span>
+                        </div>
+                    </div>
+                `
+                : `
+                    <div class="flex items-center space-x-2 pb-2 border-b border-gray-100">
+                        <div class="custom-checkbox ${isGroupSelected ? 'checked' : ''}" onclick="toggleGroupSelect('${escapedKey}')"></div>
+                        <i class="fa-solid fa-shop text-xs text-black"></i>
+                        <span onclick="toggleGroupSelect('${escapedKey}')" class="text-xs font-bold text-black flex items-center space-x-1 cursor-pointer">
+                            <span>${group.groupTitle}</span>
+                            <i class="fa-solid fa-chevron-right text-[9px] text-gray-500"></i>
+                        </span>
+                    </div>
+                `;
+
+            groupSection.innerHTML = `
+                ${headerHtml}
+                <!-- 群組內商品清單 -->
                 <div class="divide-y divide-gray-50">
                     ${itemsHtml}
                 </div>
             `;
 
-            container.appendChild(storeSection);
+            container.appendChild(groupSection);
         });
     }
 
@@ -436,6 +562,22 @@ function toggleSelectAll() {
     stores.forEach(store => store.items.forEach(item => item.selected = shouldCheck));
     saveCartData(cartData);
     renderCart();
+}
+
+// 單一群組（店鋪或品項）全選/取消
+function toggleGroupSelect(groupKey) {
+    if (cartData.groupBy === 'category') {
+        const allItems = getAllItems();
+        const groupItems = allItems.filter(i => ((i.category && String(i.category).trim()) || '其他商品') === groupKey);
+        if (groupItems.length > 0) {
+            const shouldCheck = !groupItems.every(i => i.selected);
+            groupItems.forEach(item => item.selected = shouldCheck);
+            saveCartData(cartData);
+            renderCart();
+        }
+    } else {
+        toggleStoreSelect(groupKey);
+    }
 }
 
 // 單一商店全選/取消
@@ -578,6 +720,7 @@ function checkout() {
 // ==========================================
 // 2. 商品詳情頁交互邏輯與 products.json 動態載入
 // ==========================================
+let currentLoadedProductCategory = '';
 let colorImageGalleries = {
     '黑色': [
         'img/coat/coat01/101-black01.png',
@@ -631,6 +774,11 @@ async function initProductDetailPage() {
         const allProducts = await res.json();
         const product = allProducts[productId];
         if (!product) return;
+
+        // 記錄此商品在 products.json 中定義的「品項」分類
+        if (product.category) {
+            currentLoadedProductCategory = String(product.category).trim();
+        }
 
         if (product.pageTitle) document.title = product.pageTitle;
 
@@ -1328,6 +1476,9 @@ function addToCart(productName) {
         const firstCarouselImg = document.querySelector('#image-carousel img') || document.getElementById('main-product-img');
         const productImg = firstCarouselImg ? firstCarouselImg.getAttribute('src') : 'img/coat/coat01/101-gray01.webp';
 
+        // 優先讀取 products.json 設定的品項（category），否則使用預設分類
+        const itemCategory = currentLoadedProductCategory || '精選服飾';
+
         const colorHexMap = {
             '黑色': '#1f2937',
             '棕色': '#78350f',
@@ -1365,11 +1516,13 @@ function addToCart(productName) {
             const existingItem = targetStore.items.splice(existingItemIndex, 1)[0];
             existingItem.quantity += 1;
             existingItem.selected = false;
+            if (currentLoadedProductCategory) existingItem.category = itemCategory;
             targetStore.items.unshift(existingItem);
         } else {
             targetStore.items.unshift({
                 id: Date.now(),
                 productId: productId,
+                category: itemCategory,
                 title: productTitle,
                 variant: variantStr,
                 variantColor: colorHexMap[selectedColor] || '#9ca3af',

@@ -131,7 +131,6 @@
             <div class="flex items-center space-x-3 text-xs text-gray-700">
                 <div class="flex items-center space-x-1 cursor-pointer hover:text-black">
                     <span class="truncate max-w-[170px] text-[11px] text-gray-600">配送到 和平東路二段 XXX-X號XX樓</span>
-                    
                 </div>
                 <!-- 右上角關閉「×」按鈕 -->
                 <button type="button" onclick="closeCartPage()" class="text-gray-800 hover:text-black p-1 -mr-1 flex items-center justify-center" aria-label="關閉購物車">
@@ -160,14 +159,14 @@
         <div class="bg-white px-4 py-2.5 flex items-center justify-between text-xs text-gray-700 border-b border-gray-100">
             <div class="flex items-center space-x-4">
                 <span class="text-gray-500">分類</span>
-                <button class="flex items-center space-x-1 bg-gray-50 border border-gray-200 px-2 py-1 rounded">
-                    <span>店鋪</span>
+                <button type="button" onclick="toggleCartGroupBy()" class="flex items-center space-x-1 bg-gray-50 border border-gray-200 px-2 py-1 rounded hover:bg-gray-100 active:scale-95 transition cursor-pointer">
+                    <span id="group-by-label" class="font-medium">店鋪</span>
                     <i class="fa-solid fa-caret-down text-[9px] text-gray-400"></i>
                 </button>
-                <button class="flex items-center space-x-1 bg-gray-50 border border-gray-200 px-2 py-1 rounded">
-                    <span class="text-gray-500">排序</span>
-                    <span class="font-medium">由舊至新</span>
-                    <i class="fa-solid fa-caret-down text-[9px] text-gray-400"></i>
+                <span class="text-gray-500">排序</span>
+                <button type="button" onclick="toggleCartSortOrder()" class="flex items-center space-x-1 bg-gray-50 border border-gray-200 px-2 py-1 rounded hover:bg-gray-100 active:scale-95 transition cursor-pointer">
+                    <span id="sort-order-label" class="font-medium">由新至舊</span>
+                    <i class="fa-solid fa-sort text-[9px] text-gray-500"></i>
                 </button>
             </div>
             <button class="text-gray-700 hover:text-black p-1" aria-label="搜尋">
@@ -237,6 +236,6 @@
 
     </div>
 
-   <script src="app.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
