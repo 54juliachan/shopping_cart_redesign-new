@@ -1,4 +1,225 @@
 // ==========================================
+// 0. AI 比一比預設佔位摘要與標籤對照表（可依商品 ID 自由修改文案）
+// ==========================================
+const AI_COMPARE_PRESETS = {
+    1001: {
+        aiSummary: "水洗做舊刺繡百搭有型，防曬透氣，但軟頂設計較不挺闊",
+        aiTags: [
+            { text: "百搭顯臉小", type: "pos" },
+            { text: "透氣防曬", type: "pos" },
+            { text: "帽型偏軟", type: "neg" }
+        ]
+    },
+    1002: {
+        aiSummary: "純色細流蘇優雅好搭，仿羊絨觸感柔軟，但淺白色較易髒",
+        aiTags: [
+            { text: "布料柔軟", type: "pos" },
+            { text: "百搭純色", type: "pos" },
+            { text: "淺色易髒", type: "neg" },
+            { text: "長度略長", type: "neg" }
+        ]
+    },
+    1004: {
+        aiSummary: "加厚格紋保暖度高，英式復古適合搭大衣，但單價較高",
+        aiTags: [
+            { text: "加厚保暖", type: "pos" },
+            { text: "格紋有質感", type: "pos" },
+            { text: "單價略高", type: "neg" }
+        ]
+    },
+    1003: {
+        aiSummary: "寬腿版型修飾腿型顯瘦，街頭感強，但褲長偏長需搭厚底鞋",
+        aiTags: [
+            { text: "修飾腿型", type: "pos" },
+            { text: "布料厚實", type: "pos" },
+            { text: "褲長偏長", type: "neg" }
+        ]
+    },
+    1011: {
+        aiSummary: "極簡復古外型耐看、價格實惠，但無內部分層小物易散落",
+        aiTags: [
+            { text: "性價比高", type: "pos" },
+            { text: "輕便好搭", type: "pos" },
+            { text: "內袋較少", type: "neg" }
+        ]
+    },
+    1012: {
+        aiSummary: "餃子包大容量可放平板與水壺，背帶舒適，但包身較軟易變形",
+        aiTags: [
+            { text: "容量超大", type: "pos" },
+            { text: "背帶減壓", type: "pos" },
+            { text: "包型偏軟", type: "neg" }
+        ]
+    },
+    1007: {
+        aiSummary: "可折疊收納方便隨身攜帶、防水耐磨，但外型偏向機能購物袋",
+        aiTags: [
+            { text: "可折疊收納", type: "pos" },
+            { text: "防潑水耐磨", type: "pos" },
+            { text: "風格偏機能", type: "neg" }
+        ]
+    },
+    1005: {
+        aiSummary: "學院風字母刺繡立體有質感，保暖度佳，但領口略高且單價最高",
+        aiTags: [
+            { text: "刺繡精緻", type: "pos" },
+            { text: "保暖厚實", type: "pos" },
+            { text: "領口略高", type: "neg" },
+            { text: "單價較高", type: "neg" }
+        ]
+    },
+    1006: {
+        aiSummary: "撞色圖案活潑減齡、折扣幅度大，但淺色拼接部分略透",
+        aiTags: [
+            { text: "折扣划算", type: "pos" },
+            { text: "版型寬鬆", type: "pos" },
+            { text: "淺處略透", type: "neg" }
+        ]
+    },
+    1009: {
+        aiSummary: "卡其色溫柔百搭、手感親膚不刺癢，但針織較易起毛球",
+        aiTags: [
+            { text: "親膚不刺癢", type: "pos" },
+            { text: "色系百搭", type: "pos" },
+            { text: "略易起毛球", type: "neg" }
+        ]
+    },
+    1008: {
+        aiSummary: "深灰色耐髒且美式印花有個性，但內裡無加絨寒流需內搭",
+        aiTags: [
+            { text: "耐髒百搭", type: "pos" },
+            { text: "印花清晰", type: "pos" },
+            { text: "內裡未加絨", type: "neg" }
+        ]
+    },
+    1010: {
+        aiSummary: "毛茸茸拼接保暖度極佳、Y2K 風格吸睛，但僅有均碼版型偏大",
+        aiTags: [
+            { text: "毛絨保暖", type: "pos" },
+            { text: "性價比高", type: "pos" },
+            { text: "版型偏大", type: "neg" }
+        ]
+    },
+    "101": {
+        aiSummary: "拼接配色具街頭層次感，羊羔絨保暖度佳，但無彈性且版型偏短",
+        aiTags: [
+            { text: "保暖度佳", type: "pos" },
+            { text: "配色吸睛", type: "pos" },
+            { text: "布料無彈", type: "neg" },
+            { text: "版型偏短", type: "neg" }
+        ]
+    },
+    "102": {
+        aiSummary: "內裡加絨適合冬季，落肩寬鬆好搭，但僅能手洗且淺色略易髒",
+        aiTags: [
+            { text: "內裡加絨", type: "pos" },
+            { text: "版型寬鬆", type: "pos" },
+            { text: "僅限手洗", type: "neg" }
+        ]
+    },
+    "103": {
+        aiSummary: "超寬鬆運動剪裁活動自在，可機洗好照顧，但衣長偏短需注意比例",
+        aiTags: [
+            { text: "可機洗", type: "pos" },
+            { text: "剪裁寬鬆", type: "pos" },
+            { text: "衣長偏短", type: "neg" }
+        ]
+    },
+    "104": {
+        aiSummary: "條紋拼貼帶復古學院感，內裡加絨，但為七分袖且無內襯設計",
+        aiTags: [
+            { text: "性價比高", type: "pos" },
+            { text: "內裡加絨", type: "pos" },
+            { text: "七分袖長", type: "neg" },
+            { text: "無內襯", type: "neg" }
+        ]
+    },
+    "105": {
+        aiSummary: "素色百搭且多色可選，抽繩連帽實用，但布料偏薄未加絨",
+        aiTags: [
+            { text: "百搭素色", type: "pos" },
+            { text: "多色可選", type: "pos" },
+            { text: "未加絨偏薄", type: "neg" }
+        ]
+    },
+    "106": {
+        aiSummary: "針織面料具中度彈力，簡約拉鍊款好穿脫，但單價較同類略高",
+        aiTags: [
+            { text: "中度彈力", type: "pos" },
+            { text: "可機洗", type: "pos" },
+            { text: "單價略高", type: "neg" }
+        ]
+    },
+    "201": {
+        aiSummary: "針織紋理質感細膩且單價最親民，但版型較合身且需手洗保養",
+        aiTags: [
+            { text: "單價親民", type: "pos" },
+            { text: "針織紋理", type: "pos" },
+            { text: "版型偏合身", type: "neg" }
+        ]
+    },
+    "202": {
+        aiSummary: "落肩寬鬆剪裁修飾身形，中度彈力舒適，但純白面料略需防透",
+        aiTags: [
+            { text: "落肩顯瘦", type: "pos" },
+            { text: "中度彈力", type: "pos" },
+            { text: "淺色需防透", type: "neg" }
+        ]
+    },
+    "203": {
+        aiSummary: "插肩袖設計具運動休閒感，多色可選，但布料無彈性且衣長偏短",
+        aiTags: [
+            { text: "多色可選", type: "pos" },
+            { text: "休閒百搭", type: "pos" },
+            { text: "布料無彈", type: "neg" },
+            { text: "衣長偏短", type: "neg" }
+        ]
+    },
+    "204": {
+        aiSummary: "字母壓花細節具設計感，四季皆可搭配，但建議手洗避免變形",
+        aiTags: [
+            { text: "壓花細節", type: "pos" },
+            { text: "多色可選", type: "pos" },
+            { text: "建議手洗", type: "neg" }
+        ]
+    },
+    "205": {
+        aiSummary: "含 70% 棉質親膚透氣，水洗復古刺繡有質感，但僅有白色單一選項",
+        aiTags: [
+            { text: "高含棉親膚", type: "pos" },
+            { text: "刺繡質感", type: "pos" },
+            { text: "僅單一色", type: "neg" }
+        ]
+    },
+    "206": {
+        aiSummary: "提供至 XXXL 大尺碼選擇豐富，黑白雙色基本百搭，但面料無加絨",
+        aiTags: [
+            { text: "尺碼齊全", type: "pos" },
+            { text: "基本百搭", type: "pos" },
+            { text: "布料偏薄", type: "neg" }
+        ]
+    }
+};
+
+function resolveItemAiData(item) {
+    if (item.aiSummary && Array.isArray(item.aiTags) && item.aiTags.length > 0) {
+        return { aiSummary: item.aiSummary, aiTags: item.aiTags };
+    }
+    const preset = (item.productId && AI_COMPARE_PRESETS[String(item.productId)]) || AI_COMPARE_PRESETS[item.id];
+    if (preset) {
+        return preset;
+    }
+    return {
+        aiSummary: "版型簡約日常好搭配，整體性價比不錯，建議參考尺寸表挑選",
+        aiTags: [
+            { text: "日常百搭", type: "pos" },
+            { text: "性價比高", type: "pos" },
+            { text: "版型略寬", type: "neg" }
+        ]
+    };
+}
+
+// ==========================================
 // 1. 新購物車系統 (隨手暫存 saved + 精挑細選 handpicked)
 // ==========================================
 const NEW_CART_STORAGE_KEY = 'shein_sim_new_cart_v1';
@@ -9,6 +230,7 @@ const defaultNewCartState = {
     currentTab: 'saved', // 'saved' (隨手暫存) 或 'handpicked' (精挑細選)
     sortOrder: 'newest', // 'newest' (由新至舊) 或 'oldest' (由舊至新)
     groupBy: 'store',    // 'store' (店鋪) 或 'category' (品項)
+    customRankings: {},  // 紀錄各品項在「AI 比一比」中拖曳排序後的商品 ID 順序
     savedItems: [
         {
             storeId: "store-brenvor",
@@ -53,7 +275,7 @@ const defaultNewCartState = {
                     price: 245,
                     originalPrice: 350,
                     quantity: 1,
-                    image: "img/other/cart_003.png",
+                    image: "img/other/cart_004.png",
                     selected: false
                 }
             ]
@@ -71,7 +293,7 @@ const defaultNewCartState = {
                     price: 301,
                     originalPrice: 417,
                     quantity: 1,
-                    image: "img/other/cart_004.png",
+                    image: "img/other/cart_003.png",
                     selected: false
                 }
             ]
@@ -235,6 +457,7 @@ function loadCartData() {
             if (parsed && Array.isArray(parsed.savedItems) && Array.isArray(parsed.handpickedItems)) {
                 if (!parsed.sortOrder) parsed.sortOrder = 'newest';
                 if (!parsed.groupBy) parsed.groupBy = 'store';
+                if (!parsed.customRankings || typeof parsed.customRankings !== 'object') parsed.customRankings = {};
                 // 向下相容：若舊暫存資料缺少 category 欄位則自動補上
                 [...parsed.savedItems, ...parsed.handpickedItems].forEach(store => {
                     (store.items || []).forEach(item => {
@@ -354,7 +577,7 @@ function toggleCartSortOrder() {
     showToast(`已切換為「${label}」排序`, 'fa-arrow-down-up-across-line', 'text-white');
 }
 
-// 將當前分頁商品整理成「依品項分組」的卡片陣列（不破壞原本 store 結構）
+// 將當前分頁商品整理成「依品項分組」的卡片陣列（不破壞原本 store 結構，並套用使用者在 AI 比一比排好的順序）
 function buildCategoryGroups(rawStores, isOldestFirst) {
     const categoryMap = new Map();
 
@@ -380,6 +603,16 @@ function buildCategoryGroups(rawStores, isOldestFirst) {
     groups.forEach(group => {
         if (isOldestFirst) {
             group.items = [...group.items].reverse();
+        }
+        const rankOrder = cartData.customRankings && cartData.customRankings[group.groupKey];
+        if (Array.isArray(rankOrder) && rankOrder.length > 0) {
+            group.items.sort((a, b) => {
+                const idxA = rankOrder.indexOf(a.id);
+                const idxB = rankOrder.indexOf(b.id);
+                const posA = idxA === -1 ? 9999 : idxA;
+                const posB = idxB === -1 ? 9999 : idxB;
+                return posA - posB;
+            });
         }
     });
 
@@ -505,7 +738,7 @@ function renderCart() {
                 `;
             });
 
-            // 群組標頭（店鋪模式顯示商店圖示，品項模式顯示 # 品項名稱）
+            // 群組標頭（店鋪模式顯示商店圖示，品項模式顯示 # 品項名稱 + AI 比一比 > 按鈕）
             const headerHtml = isCategoryMode
                 ? `
                     <div class="flex items-center justify-between pb-2 border-b border-gray-100">
@@ -516,6 +749,10 @@ function renderCart() {
                                 <span>${group.groupTitle}</span>
                             </span>
                         </div>
+                        <button type="button" onclick="openAiCompareModal('${escapedKey}')" class="text-xs font-medium text-gray-500 hover:text-black flex items-center space-x-0.5 py-0.5 px-1.5 rounded hover:bg-gray-50 transition cursor-pointer">
+                            <span>AI 比一比</span>
+                            <i class="fa-solid fa-chevron-right text-[9px] ml-0.5"></i>
+                        </button>
                     </div>
                 `
                 : `
@@ -721,6 +958,7 @@ function checkout() {
 // 2. 商品詳情頁交互邏輯與 products.json 動態載入
 // ==========================================
 let currentLoadedProductCategory = '';
+let currentLoadedProductAiData = null;
 let colorImageGalleries = {
     '黑色': [
         'img/coat/coat01/101-black01.png',
@@ -775,9 +1013,15 @@ async function initProductDetailPage() {
         const product = allProducts[productId];
         if (!product) return;
 
-        // 記錄此商品在 products.json 中定義的「品項」分類
+        // 記錄此商品在 products.json 中定義的「品項」分類與 AI 摘要標籤
         if (product.category) {
             currentLoadedProductCategory = String(product.category).trim();
+        }
+        if (product.aiSummary || product.aiTags) {
+            currentLoadedProductAiData = {
+                aiSummary: product.aiSummary || '',
+                aiTags: Array.isArray(product.aiTags) ? product.aiTags : []
+            };
         }
 
         if (product.pageTitle) document.title = product.pageTitle;
@@ -1512,11 +1756,15 @@ function addToCart(productName) {
             i => String(i.productId) === String(productId) && i.variant === variantStr
         );
 
+        const presetAi = currentLoadedProductAiData || AI_COMPARE_PRESETS[String(productId)] || {};
+
         if (existingItemIndex !== -1) {
             const existingItem = targetStore.items.splice(existingItemIndex, 1)[0];
             existingItem.quantity += 1;
             existingItem.selected = false;
             if (currentLoadedProductCategory) existingItem.category = itemCategory;
+            if (presetAi.aiSummary) existingItem.aiSummary = presetAi.aiSummary;
+            if (Array.isArray(presetAi.aiTags) && presetAi.aiTags.length > 0) existingItem.aiTags = presetAi.aiTags;
             targetStore.items.unshift(existingItem);
         } else {
             targetStore.items.unshift({
@@ -1530,7 +1778,9 @@ function addToCart(productName) {
                 originalPrice: productOrigPrice,
                 quantity: 1,
                 image: productImg,
-                selected: false
+                selected: false,
+                aiSummary: presetAi.aiSummary || '',
+                aiTags: presetAi.aiTags || []
             });
         }
 
@@ -2038,4 +2288,229 @@ function closeCartPage() {
     } else {
         window.location.href = 'index.html';
     }
+}
+
+// ==========================================
+// 10. 「AI 比一比」品項比較抽屜 & 拖曳排序排行榜系統
+// ==========================================
+let currentAiCompareCategory = '';
+let isAiCompareSelectMode = false;
+let aiCompareSortableInstance = null;
+
+function openAiCompareModal(categoryName) {
+    const backdrop = document.getElementById('ai-compare-backdrop');
+    const modal = document.getElementById('ai-compare-modal');
+    if (!backdrop || !modal) return;
+
+    currentAiCompareCategory = categoryName;
+    isAiCompareSelectMode = false;
+
+    const selectBtn = document.getElementById('ai-compare-select-btn');
+    if (selectBtn) {
+        selectBtn.textContent = '選取';
+        selectBtn.className = 'text-xs font-medium text-gray-700 hover:text-black px-2 py-1 rounded hover:bg-gray-100 transition cursor-pointer';
+    }
+
+    renderAiCompareList();
+
+    backdrop.classList.remove('hidden');
+    modal.classList.remove('pointer-events-none');
+    setTimeout(() => {
+        backdrop.classList.remove('opacity-0');
+        modal.classList.remove('translate-y-full');
+    }, 10);
+    document.body.style.overflow = 'hidden';
+}
+
+function closeAiCompareModal() {
+    const backdrop = document.getElementById('ai-compare-backdrop');
+    const modal = document.getElementById('ai-compare-modal');
+    if (!backdrop || !modal) return;
+
+    modal.classList.add('translate-y-full', 'pointer-events-none');
+    backdrop.classList.add('opacity-0');
+    setTimeout(() => {
+        backdrop.classList.add('hidden');
+        document.body.style.overflow = '';
+    }, 300);
+
+    // 關閉抽屜後重新渲染主購物車，確保排序、勾選、數量與刪除即時同步
+    renderCart();
+}
+
+function toggleAiCompareSelectMode() {
+    isAiCompareSelectMode = !isAiCompareSelectMode;
+    const selectBtn = document.getElementById('ai-compare-select-btn');
+    if (selectBtn) {
+        if (isAiCompareSelectMode) {
+            selectBtn.textContent = '完成';
+            selectBtn.className = 'text-xs font-bold text-black bg-gray-100 px-2.5 py-1 rounded transition cursor-pointer';
+        } else {
+            selectBtn.textContent = '選取';
+            selectBtn.className = 'text-xs font-medium text-gray-700 hover:text-black px-2 py-1 rounded hover:bg-gray-100 transition cursor-pointer';
+        }
+    }
+    renderAiCompareList();
+}
+
+function getAiCompareCategoryItems(categoryName) {
+    const isOldestFirst = cartData.sortOrder === 'oldest';
+    const rawStores = getActiveTabStores().filter(s => s.items && s.items.length > 0);
+    const groups = buildCategoryGroups(rawStores, isOldestFirst);
+    const targetGroup = groups.find(g => g.groupKey === categoryName);
+    return targetGroup ? targetGroup.items : [];
+}
+
+function renderAiCompareList() {
+    const listContainer = document.getElementById('ai-compare-list');
+    const titleEl = document.getElementById('ai-compare-title');
+    if (!listContainer) return;
+
+    const items = getAiCompareCategoryItems(currentAiCompareCategory);
+    if (titleEl) {
+        titleEl.textContent = `${currentAiCompareCategory}(${items.length})`;
+    }
+
+    if (items.length === 0) {
+        listContainer.innerHTML = `
+            <div class="py-12 text-center text-xs text-gray-400">
+                此品項目前沒有可比較的商品
+            </div>
+        `;
+        return;
+    }
+
+    listContainer.innerHTML = items.map(item => {
+        const aiInfo = resolveItemAiData(item);
+        const pId = item.productId ? String(item.productId) : '';
+        const tagsHtml = (aiInfo.aiTags || []).map(tag => {
+            const isNeg = tag.type === 'neg';
+            const badgeStyle = isNeg
+                ? 'border-amber-500 text-amber-600 bg-amber-50/40'
+                : 'border-emerald-500 text-emerald-600 bg-emerald-50/40';
+            return `<span class="inline-block border ${badgeStyle} text-[11px] font-medium px-2 py-0.5 rounded">${tag.text}</span>`;
+        }).join('');
+
+        return `
+            <div data-item-id="${item.id}" class="ai-compare-card bg-white rounded-xl p-3 shadow-xs space-y-2.5 transition-shadow">
+                <!-- Top Row: Optional Checkbox + Drag Handle + Thumbnail + Info -->
+                <div class="flex items-center space-x-2">
+                    ${isAiCompareSelectMode ? `
+                        <div class="custom-checkbox ${item.selected ? 'checked' : ''}" onclick="toggleAiCompareItemSelect(${item.id})"></div>
+                    ` : ''}
+
+                    <!-- Three-line Drag Handle -->
+                    <div class="drag-handle text-gray-400 hover:text-gray-700 px-1 py-2 flex items-center justify-center flex-shrink-0" title="按住上下拖曳排序">
+                        <i class="fa-solid fa-bars text-xs"></i>
+                    </div>
+
+                    <!-- Product Thumbnail -->
+                    <div onclick="goToProductDetail('${pId}')" class="w-16 h-16 flex-shrink-0 bg-gray-100 rounded overflow-hidden cursor-pointer">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Product Info -->
+                    <div class="flex-1 min-w-0 space-y-1">
+                        <div class="flex items-start justify-between">
+                            <h4 onclick="goToProductDetail('${pId}')" class="text-xs text-gray-800 line-clamp-1 leading-tight pr-2 font-normal cursor-pointer hover:underline">${item.title}</h4>
+                            <button type="button" onclick="deleteAiCompareItem(${item.id})" class="text-gray-400 hover:text-black p-0.5 flex-shrink-0" aria-label="刪除">
+                                <i class="fa-regular fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Variant Pill -->
+                        <div class="inline-flex items-center space-x-1 bg-gray-100 px-2 py-0.5 rounded text-[10px] text-gray-600">
+                            <span class="w-1.5 h-1.5 rounded-full inline-block" style="background-color: ${item.variantColor || '#9ca3af'}"></span>
+                            <span>${item.variant}</span>
+                            <i class="fa-solid fa-chevron-right text-[8px] text-gray-400"></i>
+                        </div>
+
+                        <!-- Price & Quantity Selector -->
+                        <div class="flex items-center justify-between pt-0.5">
+                            <div class="flex items-baseline space-x-1">
+                                <span class="text-[11px] font-bold text-brandOrange">NT $</span>
+                                <span class="text-sm font-extrabold text-brandOrange leading-none">${item.price}</span>
+                                <span class="text-[10px] text-gray-400 line-through">NT $${item.originalPrice}</span>
+                            </div>
+
+                            <div class="relative inline-block">
+                                <select onchange="updateAiCompareQuantity(${item.id}, this.value)" class="appearance-none bg-gray-100 text-[11px] font-medium pl-2 pr-4 py-0.5 rounded text-gray-700 border-none focus:outline-none cursor-pointer">
+                                    ${[1,2,3,4,5,6,7,8,9,10].map(qty => `<option value="${qty}" ${Number(item.quantity) === qty ? 'selected' : ''}>${qty}</option>`).join('')}
+                                </select>
+                                <i class="fa-solid fa-chevron-down text-[8px] text-gray-600 absolute right-1.5 top-1.5 pointer-events-none"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: AI Summary & Tags Speech Bubble -->
+                <div class="ai-speech-bubble p-2.5 space-y-2">
+                    <p class="text-xs text-gray-800 font-medium leading-snug">${aiInfo.aiSummary}</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${tagsHtml}
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    initAiCompareSortable();
+}
+
+function initAiCompareSortable() {
+    const listContainer = document.getElementById('ai-compare-list');
+    if (!listContainer || typeof Sortable === 'undefined') return;
+
+    if (aiCompareSortableInstance) {
+        aiCompareSortableInstance.destroy();
+    }
+
+    aiCompareSortableInstance = new Sortable(listContainer, {
+        handle: '.drag-handle',
+        animation: 160,
+        ghostClass: 'sortable-ghost',
+        chosenClass: 'sortable-chosen',
+        onEnd: function () {
+            const orderedIds = Array.from(listContainer.querySelectorAll('.ai-compare-card'))
+                .map(el => Number(el.getAttribute('data-item-id')));
+
+            if (!cartData.customRankings) {
+                cartData.customRankings = {};
+            }
+            cartData.customRankings[currentAiCompareCategory] = orderedIds;
+            saveCartData(cartData);
+            showToast('已更新您的排行榜順序', 'fa-arrow-up-wide-short', 'text-emerald-400');
+        }
+    });
+}
+
+function toggleAiCompareItemSelect(itemId) {
+    const item = getAllItems().find(i => i.id === itemId);
+    if (item) {
+        item.selected = !item.selected;
+        saveCartData(cartData);
+        renderAiCompareList();
+        renderCart();
+    }
+}
+
+function updateAiCompareQuantity(itemId, newQty) {
+    const item = getAllItems().find(i => i.id === itemId);
+    if (item) {
+        item.quantity = parseInt(newQty, 10) || 1;
+        saveCartData(cartData);
+        updateTotals();
+    }
+}
+
+function deleteAiCompareItem(itemId) {
+    const tabKey = cartData.currentTab === 'handpicked' ? 'handpickedItems' : 'savedItems';
+    cartData[tabKey].forEach(store => {
+        store.items = store.items.filter(i => i.id !== itemId);
+    });
+    cartData[tabKey] = cartData[tabKey].filter(store => store.items.length > 0);
+    saveCartData(cartData);
+    renderAiCompareList();
+    renderCart();
+    showToast('已從購物車中移除商品', 'fa-trash-can', 'text-gray-400');
 }

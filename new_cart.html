@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>購物車 - 隨手暫存與精挑細選</title>
     
+    <!-- SortableJS for Touch & Mouse Drag-and-Drop Ranking -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -104,6 +106,41 @@
         .modal-backdrop {
             background-color: rgba(0, 0, 0, 0.4);
             backdrop-filter: blur(2px);
+        }
+
+        /* AI Compare Bottom Sheet & Speech Bubble Styling */
+        .ai-speech-bubble {
+            position: relative;
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+        }
+        .ai-speech-bubble::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 34px;
+            width: 10px;
+            height: 10px;
+            background-color: #FFFFFF;
+            border-left: 1px solid #E5E7EB;
+            border-top: 1px solid #E5E7EB;
+            transform: rotate(45deg);
+        }
+        .sortable-ghost {
+            opacity: 0.45;
+            background-color: #F3F4F6 !important;
+        }
+        .sortable-chosen {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            border-radius: 10px;
+        }
+        .drag-handle {
+            touch-action: none;
+            cursor: grab;
+        }
+        .drag-handle:active {
+            cursor: grabbing;
         }
     </style>
 </head>
@@ -227,6 +264,32 @@
                 <span>我</span>
             </button>
         </nav>
+
+        <!-- AI Compare Bottom Sheet Drawer ("AI 比一比" 排行榜與摘要標籤彈窗) -->
+        <div id="ai-compare-backdrop" onclick="closeAiCompareModal()" class="fixed inset-0 bg-black/40 z-50 hidden opacity-0 transition-opacity duration-300"></div>
+        <div id="ai-compare-modal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-[#F7F7F8] rounded-t-2xl z-[60] transform translate-y-full transition-transform duration-300 flex flex-col max-h-[82vh] shadow-2xl pointer-events-none">
+            <!-- Drawer Header -->
+            <div class="bg-white rounded-t-2xl px-4 py-3.5 border-b border-gray-100 flex items-center justify-between flex-shrink-0">
+                <div class="flex items-center space-x-1.5">
+                    <span class="text-base font-extrabold text-black">#</span>
+                    <h2 id="ai-compare-title" class="text-sm font-bold text-black">品項名稱(0)</h2>
+                    <span class="text-[10px] text-gray-400 font-normal ml-1">拖曳左側排序心中排行</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button type="button" id="ai-compare-select-btn" onclick="toggleAiCompareSelectMode()" class="text-xs font-medium text-gray-700 hover:text-black px-2 py-1 rounded hover:bg-gray-100 transition cursor-pointer">
+                        選取
+                    </button>
+                    <button type="button" onclick="closeAiCompareModal()" class="text-gray-400 hover:text-black p-1 -mr-1 cursor-pointer" aria-label="關閉AI比一比">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Drawer Scrollable List (Sortable Container) -->
+            <div id="ai-compare-list" class="flex-1 overflow-y-auto p-3 space-y-2.5">
+                <!-- Dynamic AI Compare Cards will be rendered here -->
+            </div>
+        </div>
 
         <!-- Toast Notification Popup -->
         <div id="toast" class="fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-gray-900/90 text-white text-xs px-4 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none z-50 flex items-center space-x-2 border border-gray-700/50">
