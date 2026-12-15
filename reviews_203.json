@@ -1,5 +1,5 @@
 [
-{ "id": "r001", "user": "d***0", "rating": 5, "date": "2026-08-18", "fit": "尺碼標準", "color": "棕色", "size": "M", "body": "", "comment": "那位男士說他不喜歡。", "original": "The man said he didn't like it.", "helpful": 0, "images": [] },
+{ "id": "r001", "user": "d***0", "rating": 5, "date": "2026-08-18", "fit": "尺碼標準", "color": "棕色", "size": "M", "body": "", "comment": "那位說他不喜歡。", "original": "The man said he didn't like it.", "helpful": 0, "images": [] },
 { "id": "r002", "user": "w***3", "rating": 5, "date": "2026-11-18", "fit": "", "color": "酒紅色", "size": "XXL", "body": "身高: 158 cm / 體重: 58 kg", "comment": "非常美的設計，讓人迫不及待的想要使用", "original": "非常美的設計，讓人迫不及待的想要使用", "helpful": 0, "images": [] },
 { "id": "r003", "user": "n***1", "rating": 5, "date": "2026-11-08", "fit": "尺碼標準", "color": "黑色", "size": "L", "body": "身高: 172 cm / 體重: 55 kg", "comment": "棒棒棒棒棒棒棒棒棒棒", "original": "棒棒棒棒棒棒棒棒棒棒", "helpful": 0, "images": [] },
 { "id": "r004", "user": "x***4", "rating": 5, "date": "2026-11-24", "fit": "尺碼標準", "color": "酒紅色", "size": "S", "body": "", "comment": "很不錯，非常符合我的風格", "original": "很不錯，非常符合我的風格", "helpful": 0, "images": [] },

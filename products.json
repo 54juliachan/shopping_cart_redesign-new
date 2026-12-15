@@ -1,7 +1,7 @@
 {
   "101": {
     "id": "101",
-    "pageTitle": "商品詳情 - Manfinity EMRG 男士拼色羊羔絨外套",
+    "pageTitle": "商品詳情 - Manfinity EMRG 拼色羊羔絨外套",
     "title": "Manfinity EMRG 對比色拼接拉鍊連帽夾克，秋冬款，灰色，短版拉鍊連帽衫",
     "badge": "Trend",
     "price": 486,
@@ -1155,8 +1155,8 @@
   },
   "301": {
     "id": "301",
-    "pageTitle": "商品詳情 - Manfinity Hypemode 男士圖案毛衣",
-    "title": "男士圖案毛衣，秋冬款，長袖上衣",
+    "pageTitle": "商品詳情 - Manfinity Hypemode 圖案毛衣",
+    "title": "圖案毛衣，秋冬款，長袖上衣",
     "badge": "Trend",
     "price": 486,
     "originalPrice": 780,
@@ -1211,7 +1211,7 @@
   "成衣厚薄標準標籤": "秋季 (10-17/50-63)",
   "SKU": "sm2211033391083537"
 },
-    "category": "連帽外套",
+    "category": "針織毛衣",
     "aiSummary": "拼接配色具街頭層次感，羊羔絨保暖度佳，但無彈性且版型偏短",
     "aiTags": [
       {
@@ -1234,8 +1234,8 @@
   },
   "302": {
     "id": "302",
-    "pageTitle": "商品詳情 - Manfinity Hypemode 男士圖案毛衣",
-    "title": "男士圖案毛衣，秋冬款，長袖上衣",
+    "pageTitle": "商品詳情 - Manfinity Hypemode 圖案毛衣",
+    "title": "圖案毛衣，秋冬款，長袖上衣",
     "badge": "Trend",
     "price": 486,
     "originalPrice": 780,
@@ -1289,7 +1289,7 @@
   "成衣厚薄標準標籤": "秋季 (10-17/50-63)",
   "SKU": "sm2211033391083537"
 },
-    "category": "連帽外套",
+    "category": "針織毛衣",
     "aiSummary": "拼接配色具街頭層次感，羊羔絨保暖度佳，但無彈性且版型偏短",
     "aiTags": [
       {

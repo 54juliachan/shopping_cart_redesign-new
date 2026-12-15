@@ -223,7 +223,8 @@
                 <span id="bottom-total-price" class="text-xl font-extrabold text-black">0</span>
             </div>
 
-            <div class="flex items-center space-x-2">
+            <!-- 加上 id="bottom-action-buttons" -->
+            <div id="bottom-action-buttons" class="flex items-center space-x-2">
                 <!-- Direct Checkout Button -->
                 <button id="btn-checkout" onclick="checkout()" class="px-4 py-2 rounded border border-black text-black font-bold text-xs bg-white hover:bg-gray-50 active:scale-95 transition">
                     直接結帳
@@ -291,6 +292,53 @@
             </div>
         </div>
 
+        <!-- Variant Edit Bottom Sheet Drawer (點擊 "顏色 / 尺寸 >" 動態讀取 products.json) -->
+        <div id="variant-modal-backdrop" onclick="closeVariantModal()" class="fixed inset-0 bg-black/40 z-50 hidden opacity-0 transition-opacity duration-300"></div>
+        <div id="variant-modal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white rounded-t-2xl z-[60] transform translate-y-full transition-transform duration-300 flex flex-col max-h-[80vh] shadow-2xl pointer-events-none">
+            <!-- Header: 商品預覽圖、價格與已選規格 -->
+            <div class="p-4 border-b border-gray-100 flex items-start space-x-3 relative">
+                <div class="w-20 h-24 rounded-lg overflow-hidden bg-gray-100 flex-shrink-0 border border-gray-100">
+                    <img id="variant-modal-img" src="" alt="商品預覽" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0 pt-1 space-y-1">
+                    <div class="flex items-baseline space-x-1.5">
+                        <span class="text-xs font-bold text-brandOrange">NT $</span>
+                        <span id="variant-modal-price" class="text-xl font-extrabold text-brandOrange leading-none">0</span>
+                        <span id="variant-modal-orig-price" class="text-xs text-gray-400 line-through"></span>
+                    </div>
+                    <p id="variant-modal-title" class="text-xs text-gray-600 line-clamp-1"></p>
+                    <p class="text-xs text-gray-500 pt-1">
+                        已選：<span id="variant-modal-selected-text" class="font-bold text-black">-</span>
+                    </p>
+                </div>
+                <button type="button" onclick="closeVariantModal()" class="text-gray-400 hover:text-black p-1 -mr-1 -mt-1 cursor-pointer" aria-label="關閉規格視窗">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Body: 動態渲染顏色與尺寸選項 -->
+            <div class="p-4 overflow-y-auto space-y-5 flex-1">
+                <!-- 顏色區塊 -->
+                <div id="variant-modal-color-section" class="space-y-2.5">
+                    <div class="text-xs font-bold text-black">顏色：<span id="variant-modal-color-name" class="font-normal text-gray-600"></span></div>
+                    <div id="variant-modal-colors" class="flex flex-wrap gap-2.5"></div>
+                </div>
+
+                <!-- 尺寸區塊 -->
+                <div id="variant-modal-size-section" class="space-y-2.5">
+                    <div class="text-xs font-bold text-black">尺寸：<span id="variant-modal-size-name" class="font-normal text-gray-600"></span></div>
+                    <div id="variant-modal-sizes" class="grid grid-cols-4 gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Footer: 確認修改按鈕 -->
+            <div class="p-3 border-t border-gray-100 bg-white">
+                <button type="button" onclick="confirmVariantChange()" class="w-full py-2.5 rounded-lg bg-black text-white font-bold text-xs hover:bg-gray-900 active:scale-[0.99] transition cursor-pointer">
+                    確認修改
+                </button>
+            </div>
+        </div>
+        
         <!-- Toast Notification Popup -->
         <div id="toast" class="fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-gray-900/90 text-white text-xs px-4 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none z-50 flex items-center space-x-2 border border-gray-700/50">
             <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
