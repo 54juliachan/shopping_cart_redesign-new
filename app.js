@@ -520,7 +520,7 @@ function updateCartBadges(data = cartData) {
         genericBadge.textContent = totalQty;
     }
 
-    // 3. index.html 與 new_cart.html 底部導覽列紅底白字徽章（防止 99+ 閃爍）
+    // 3. index.html 與 cart.html 底部導覽列紅底白字徽章（防止 99+ 閃爍）
     const bottomBadge = document.getElementById('bottom-cart-badge');
     if (bottomBadge) {
         if (totalQty > 0) {
@@ -533,7 +533,7 @@ function updateCartBadges(data = cartData) {
         }
     }
 
-    // 4. new_cart.html 頂部總件數與雙分頁各自件數
+    // 4. cart.html 頂部總件數與雙分頁各自件數
     const headerTotalCount = document.getElementById('header-total-count');
     if (headerTotalCount) {
         headerTotalCount.textContent = `(${totalQty})`;
@@ -619,7 +619,7 @@ function buildCategoryGroups(rawStores, isOldestFirst) {
     return groups;
 }
 
-// 渲染新購物車介面 (new_cart.html)
+// 渲染新購物車介面 (cart.html)
 function renderCart() {
     updateCartBadges(cartData);
     const container = document.getElementById('cart-list-container');
@@ -1362,6 +1362,27 @@ function renderStarIcons(rating) {
     return starsHtml;
 }
 
+// 新增：支援小數點與半星的平均星等圖示渲染（0.25 ~ 0.74 顯示半星，>= 0.75 進位滿星）
+function renderAverageStars(avgScore) {
+    const score = Math.max(0, Math.min(5, Number(avgScore) || 0));
+    const fullStars = Math.floor(score);
+    const decimal = score - fullStars;
+    const hasHalf = decimal >= 0.25 && decimal < 0.75;
+    const extraFull = decimal >= 0.75 ? 1 : 0;
+
+    let starsHtml = '';
+    for (let i = 1; i <= 5; i++) {
+        if (i <= fullStars + extraFull) {
+            starsHtml += '<i class="fa-solid fa-star text-amber-400"></i>';
+        } else if (i === fullStars + 1 && hasHalf) {
+            starsHtml += '<i class="fa-solid fa-star-half-stroke text-amber-400"></i>';
+        } else {
+            starsHtml += '<i class="fa-regular fa-star text-gray-300"></i>';
+        }
+    }
+    return starsHtml;
+}
+
 function formatReviewDate(dateStr) {
     if (!dateStr) return '';
     const parts = dateStr.split('-');
@@ -1413,11 +1434,18 @@ function updateReviewStatistics(reviews) {
     if (!reviews || reviews.length === 0) return;
     const total = reviews.length;
     const sumRating = reviews.reduce((acc, r) => acc + (Number(r.rating) || 5), 0);
-    const avg = (sumRating / total).toFixed(2);
+    const avgNum = sumRating / total;
+    const avg = avgNum.toFixed(2);
 
     ['top-avg-rating', 'section-avg-rating', 'modal-avg-rating'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = avg;
+    });
+
+    const avgStarsHtml = renderAverageStars(avgNum);
+    ['section-avg-stars', 'modal-avg-stars'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = avgStarsHtml;
     });
 
     ['top-review-count', 'section-review-count', 'modal-review-count'].forEach(id => {
@@ -1974,7 +2002,7 @@ function switchSort(sortType) {
 
 function triggerCamera() { showToast('開啟以圖搜圖相機...', 'fa-camera', 'text-rose-400'); }
 function goBack() { showToast('返回搜尋頁面', 'fa-chevron-left'); }
-function openCart() { window.location.href = 'new_cart.html'; }
+function openCart() { window.location.href = 'cart.html'; }
 function toggleFilterDrawer() { showToast('開啟高級篩選面板', 'fa-sliders', 'text-purple-400'); }
 
 let toastTimeout;
@@ -2382,9 +2410,9 @@ function removeCheckoutItem(itemId) {
     }
 }
 
-// 點擊「繼續購物」返回 new_cart.html
+// 點擊「繼續購物」返回 cart.html
 function continueShopping() {
-    window.location.href = 'new_cart.html';
+    window.location.href = 'cart.html';
 }
 
 // 點擊「前往結帳」：驗證並自動重置雙分頁實驗資料，隨後跳轉至實驗感謝頁
