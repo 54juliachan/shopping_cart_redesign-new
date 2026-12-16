@@ -222,7 +222,7 @@ function resolveItemAiData(item) {
 // ==========================================
 // 1. 新購物車系統 (隨手暫存 saved + 精挑細選 handpicked)
 // ==========================================
-const NEW_CART_STORAGE_KEY = 'shein_sim_new_cart_v1';
+const NEW_CART_STORAGE_KEY = 'shein_sim_new_cart_v2';
 
 // 預設初始商品資料（預設全數放在「隨手暫存」，「精挑細選」為空）
 // 每個商品的 category 欄位即為「品項」分類名稱，相同 category 的商品在切換為「品項」模式時會自動合併在同一組
